@@ -41,11 +41,16 @@ def mergeSort(list_to_sort_by_merge):
 
 import matplotlib.pyplot as plt
 
-my_list = [54, 26, 93, 17, 77, 31, 44, 55, 20]
-x = range(len(my_list))
-plt.plot(x, my_list)
-plt.show()
-mergeSort(my_list)
-x = range(len(my_list))
-plt.plot(x, my_list)
-plt.show()
+def plot_array(data, title):
+    plt.figure(figsize=(8, 5))
+    plt.bar(range(len(data)), data, color='steelblue')
+    plt.title(title)
+    plt.xlabel('Index')
+    plt.ylabel('Value')
+    plt.show()
+
+if __name__ == "__main__":
+    my_list = [54, 26, 93, 17, 77, 31, 44, 55, 20]
+    plot_array(my_list, 'Unsorted Array')
+    mergeSort(my_list)
+    plot_array(my_list, 'Sorted Array')
